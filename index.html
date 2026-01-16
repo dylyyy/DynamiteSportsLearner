@@ -16,6 +16,186 @@
     
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS for Chat -->
+    <style>
+        /* Custom Chat Box Styles */
+        .chat-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: var(--color-white);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chat-message {
+            display: flex;
+            gap: 0.75rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .chat-message.bot {
+            justify-content: flex-start;
+        }
+
+        .chat-message.user {
+            justify-content: flex-end;
+        }
+
+        .chat-message-content {
+            max-width: 70%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            word-wrap: break-word;
+            line-height: 1.6;
+        }
+
+        .chat-message-content strong {
+            font-weight: 600;
+        }
+
+        .chat-message-content em {
+            font-style: italic;
+        }
+
+        .chat-message-content code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .chat-message-content ul,
+        .chat-message-content ol {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .chat-message-content li {
+            margin: 0.3rem 0;
+        }
+
+        .chat-message-content h2,
+        .chat-message-content h3,
+        .chat-message-content h4 {
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        .chat-message-content hr {
+            margin: 1rem 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-message.bot .chat-message-content {
+            background: white;
+            border: 1px solid #e0e0e0;
+            color: #333;
+        }
+
+        .chat-message.user .chat-message-content {
+            background: #FF6B35;
+            color: white;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .chat-input-field {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: var(--font-primary);
+        }
+
+        .chat-input-field:focus {
+            outline: none;
+            border-color: #FF6B35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .chat-send-btn {
+            padding: 0.75rem 1.5rem;
+            background: #FF6B35;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .chat-send-btn:hover {
+            background: #db4061;
+        }
+
+        .chat-send-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .chat-loading {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .chat-loading span {
+            width: 8px;
+            height: 8px;
+            background: #FF6B35;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite;
+        }
+
+        .chat-loading span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .chat-loading span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 80%, 100% {
+                opacity: 0.5;
+            }
+            40% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
 </head>
 <body>
     <!-- Skip to main content for accessibility -->
@@ -38,8 +218,7 @@
                     <li role="none"><a href="#home" role="menuitem">Home</a></li>
                     <li role="none"><a href="#sports" role="menuitem">Sports</a></li>
                     <li role="none"><a href="#how-it-works" role="menuitem">How It Works</a></li>
-                    <li role="none"><a href="#features" role="menuitem">Features</a></li>
-                    <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
+                    <li role="none"><a href="#chatbot-section" role="menuitem">Spike</a></li>
                 </ul>
             </div>
         </nav>
@@ -59,7 +238,7 @@
                         Start your volleyball journey with confidence today!
                     </p>
                     <div class="hero-cta">
-                        <a href="#sports" class="btn btn-primary">Explore Sports</a>
+                        <a href="#chatbot-section" class="btn btn-primary">Try Spike</a>
                         <a href="#how-it-works" class="btn btn-secondary">Learn How</a>
                     </div>
                 </div>
@@ -110,30 +289,6 @@
             </div>
         </section>
 
-        <!-- Sports Categories Section -->
-        <section id="sports" class="section" aria-labelledby="sports-title">
-            <div class="container">
-                <h2 id="sports-title" class="section-title">Volleyball & More Sports</h2>
-                <p class="section-subtitle">Start with volleyball or explore other sports</p>
-                
-                <!-- Search Bar -->
-                <div class="search-container">
-                    <input 
-                        type="search" 
-                        id="sport-search" 
-                        class="search-input" 
-                        placeholder="Search for a sport..."
-                        aria-label="Search for sports">
-                    <i class="fas fa-search search-icon" aria-hidden="true"></i>
-                </div>
-
-                <!-- Sports Grid -->
-                <div class="sports-grid" id="sports-grid">
-                    <!-- Dynamic content loaded via JavaScript -->
-                </div>
-            </div>
-        </section>
-
         <!-- How It Works Section -->
         <section id="how-it-works" class="section section-gray" aria-labelledby="how-title">
             <div class="container">
@@ -142,143 +297,63 @@
                     <div class="step">
                         <div class="step-number">1</div>
                         <h3>Choose Your Sport</h3>
-                        <p>Browse our comprehensive sports library and select what interests you</p>
+                        <p>Select from a variety of sports and dive into the one that excites you most</p>
                     </div>
                     <div class="step">
                         <div class="step-number">2</div>
-                        <h3>Learn the Basics</h3>
-                        <p>Start with fundamental skills and build a strong foundation</p>
+                        <h3>Learn with Spike, Our AI Coach</h3>
+                        <p>Get personalized guidance and instant answers from our intelligent chatbot powered by n8n</p>
                     </div>
                     <div class="step">
                         <div class="step-number">3</div>
-                        <h3>Practice & Progress</h3>
-                        <p>Follow guided exercises and track your improvement over time</p>
+                        <h3>Practice</h3>
+                        <p>Apply what you've learned with structured exercises and drills tailored to your level</p>
                     </div>
                     <div class="step">
                         <div class="step-number">4</div>
                         <h3>Master Skills</h3>
-                        <p>Advance to intermediate and expert levels with confidence</p>
+                        <p>Progress from beginner to expert and showcase your achievements</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Interactive Features Section -->
-        <section id="features" class="section" aria-labelledby="features-title">
-            <div class="container">
-                <h2 id="features-title" class="section-title">Interactive Features</h2>
-                <div class="features-showcase">
-                    <div class="showcase-item">
-                        <i class="fas fa-video" aria-hidden="true"></i>
-                        <h3>Video Tutorials</h3>
-                        <p>Watch professional demonstrations and technique breakdowns</p>
-                    </div>
-                    <div class="showcase-item">
-                        <i class="fas fa-tasks" aria-hidden="true"></i>
-                        <h3>Skill Checklists</h3>
-                        <p>Complete structured learning paths with clear objectives</p>
-                    </div>
-                    <div class="showcase-item">
-                        <i class="fas fa-trophy" aria-hidden="true"></i>
-                        <h3>Achievements</h3>
-                        <p>Earn badges and rewards as you progress through levels</p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Chatbot Section -->
+
+        <!-- Spike - AI Coach Section -->
         <section id="chatbot-section" class="section" aria-labelledby="chatbot-title">
             <div class="container">
-                <h2 id="chatbot-title" class="section-title">Need Help? Ask Our AI Coach!</h2>
+                <h2 id="chatbot-title" class="section-title">Meet Spike - Your Intelligent AI Coach</h2>
                 <p class="section-subtitle">
-                    Have questions about volleyball techniques, rules, or training? 
-                    Chat with our AI assistant for instant answers and personalized guidance.
+                    Powered by n8n, Spike provides real-time, personalized guidance whenever you need it. 
+                    Get instant answers, technique tips, training advice, and more—all in one intelligent assistant.
                 </p>
                 
-                <div class="chatbot-preview">
-                    <div class="chatbot-demo">
-                        <div class="chatbot-header">
-                            <i class="fas fa-robot"></i>
-                            <span>Volleyball Coach AI</span>
-                            <span class="chatbot-status">Coming Soon</span>
-                        </div>
-                        <div class="chatbot-body">
-                            <div class="chat-message bot-message">
-                                <i class="fas fa-robot"></i>
-                                <p>Hi! I'm your volleyball coaching assistant. Ask me anything about volleyball!</p>
+                <!-- Custom Chat Box -->
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-message bot">
+                            <div class="chat-message-content">
+                                <strong>Spike:</strong> Hi there! 👋 Ready to Learn Volleyball? How can I help you today?
                             </div>
-                            <div class="chat-message user-message">
-                                <p>How do I improve my serve?</p>
-                                <i class="fas fa-user"></i>
-                            </div>
-                            <div class="chat-message bot-message">
-                                <i class="fas fa-robot"></i>
-                                <p>Great question! To improve your serve, focus on: consistent toss, proper contact point, and follow-through...</p>
-                            </div>
-                        </div>
-                        <div class="chatbot-footer">
-                            <input type="text" placeholder="AI Chatbot coming soon..." disabled>
-                            <button disabled><i class="fas fa-paper-plane"></i></button>
                         </div>
                     </div>
-                    
-                    <div class="chatbot-features">
-                        <h3>What You Can Ask:</h3>
-                        <ul>
-                            <li><i class="fas fa-check-circle"></i> Volleyball techniques and drills</li>
-                            <li><i class="fas fa-check-circle"></i> Rules and regulations</li>
-                            <li><i class="fas fa-check-circle"></i> Training schedules and tips</li>
-                            <li><i class="fas fa-check-circle"></i> Equipment recommendations</li>
-                            <li><i class="fas fa-check-circle"></i> Common mistakes to avoid</li>
-                            <li><i class="fas fa-check-circle"></i> Position-specific guidance</li>
-                        </ul>
+                    <div class="chat-input-area">
+                        <input 
+                            type="text" 
+                            id="chatInput" 
+                            class="chat-input-field" 
+                            placeholder="Ask me anything about volleyball..."
+                            aria-label="Chat message input">
+                        <button id="chatSend" class="chat-send-btn" aria-label="Send message">
+                            Send
+                        </button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="section section-gray" aria-labelledby="contact-title">
-            <div class="container">
-                <h2 id="contact-title" class="section-title">Get in Touch</h2>
-                <p class="section-subtitle">Have questions? We're here to help!</p>
-                
-                <form class="contact-form" id="contact-form" aria-label="Contact form">
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input 
-                            type="text" 
-                            id="name" 
-                            name="name" 
-                            required 
-                            aria-required="true"
-                            placeholder="Your name">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input 
-                            type="email" 
-                            id="email" 
-                            name="email" 
-                            required 
-                            aria-required="true"
-                            placeholder="your.email@example.com">
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea 
-                            id="message" 
-                            name="message" 
-                            rows="5" 
-                            required 
-                            aria-required="true"
-                            placeholder="Tell us how we can help..."></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Send Message</button>
-                </form>
-            </div>
-        </section>
+
     </main>
 
     <!-- Footer -->
@@ -295,7 +370,7 @@
                         <li><a href="#home">Home</a></li>
                         <li><a href="#sports">Sports</a></li>
                         <li><a href="#how-it-works">How It Works</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#chatbot-section">Spike</a></li>
                     </ul>
                 </div>
                 <div class="footer-social">
@@ -329,53 +404,252 @@
         <div class="spinner"></div>
     </div>
 
-    <!-- Floating Chatbot Button -->
-    <button id="chatbot-toggle" class="chatbot-fab" aria-label="Open chatbot" title="Chat with AI Coach (Coming Soon)">
-        <i class="fas fa-comments"></i>
-        <span class="chatbot-badge">Soon</span>
-    </button>
-
-    <!-- Chatbot Window (Hidden by default) -->
-    <div id="chatbot-window" class="chatbot-window" aria-hidden="true">
-        <div class="chatbot-window-header">
-            <div class="chatbot-window-title">
-                <i class="fas fa-robot"></i>
-                <span>Volleyball Coach AI</span>
-            </div>
-            <button id="chatbot-close" class="chatbot-window-close" aria-label="Close chatbot">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-        <div class="chatbot-window-body" id="chatbot-messages">
-            <div class="chat-message bot-message">
-                <i class="fas fa-robot"></i>
-                <div>
-                    <p><strong>Volleyball Coach AI</strong></p>
-                    <p>Hello! I'm your AI volleyball coach. This feature is coming soon! In the future, you'll be able to ask me:</p>
-                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
-                        <li>Volleyball techniques</li>
-                        <li>Training tips</li>
-                        <li>Rules & strategies</li>
-                        <li>Equipment advice</li>
-                    </ul>
-                    <p style="margin-top: 0.5rem;">Stay tuned! 🏐</p>
-                </div>
-            </div>
-        </div>
-        <div class="chatbot-window-footer">
-            <input 
-                type="text" 
-                id="chatbot-input" 
-                placeholder="Chatbot integration coming soon..." 
-                aria-label="Chat message input"
-                disabled>
-            <button id="chatbot-send" aria-label="Send message" disabled>
-                <i class="fas fa-paper-plane"></i>
-            </button>
-        </div>
-    </div>
-
-    <!-- Scripts -->
+    <!-- Custom Chat Script with n8n Webhook Integration -->
+    <script>
+        // Configuration
+        const WEBHOOK_URL = 'https://n8ngc.codeblazar.org/webhook/45066450-386d-4984-8546-0ed81dcaf8bf/chat';
+        
+        // DOM Elements
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+        const chatMessages = document.getElementById('chatMessages');
+        
+        // Check if webhook URL is set
+        if (!WEBHOOK_URL || WEBHOOK_URL.includes('YOUR_WEBHOOK_URL')) {
+            console.error('❌ WEBHOOK_URL not configured. Please set your n8n webhook URL in the script.');
+            if (chatInput) chatInput.placeholder = 'Please configure webhook URL first...';
+        } else {
+            console.log('✅ Webhook URL configured:', WEBHOOK_URL);
+        }
+        
+        // Session tracking
+        let sessionId = localStorage.getItem('chatSessionId') || generateSessionId();
+        localStorage.setItem('chatSessionId', sessionId);
+        console.log('📝 Session ID:', sessionId);
+        
+        // Track if page has finished loading
+        let isPageLoaded = false;
+        
+        function generateSessionId() {
+            return 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+        
+        // Send message to n8n webhook
+        async function sendMessage() {
+            const message = chatInput.value.trim();
+            
+            if (!message) return;
+            
+            console.log('📤 Sending message:', message);
+            
+            // Add user message to chat
+            addMessage(message, 'user');
+            chatInput.value = '';
+            
+            // Show loading indicator
+            const loadingId = addLoadingMessage();
+            chatSend.disabled = true;
+            
+            try {
+                const payload = {
+                    chatInput: message,
+                    sessionId: sessionId
+                };
+                
+                console.log('📡 Sending payload:', payload);
+                
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                console.log('📥 Response status:', response.status);
+                
+                // Handle error responses
+                if (!response.ok) {
+                    let errorText = '';
+                    try {
+                        errorText = await response.text();
+                        console.error('📄 Error response body:', errorText);
+                    } catch (e) {
+                        console.error('Could not read error body');
+                    }
+                    
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('✅ Response data:', data);
+                
+                // Remove loading message
+                removeLoadingMessage(loadingId);
+                
+                // Add bot response - handle different response formats
+                let botResponse = '';
+                
+                if (data.output) {
+                    botResponse = data.output;
+                } else if (data.message) {
+                    botResponse = data.message;
+                } else if (data.text) {
+                    botResponse = data.text;
+                } else if (typeof data === 'string') {
+                    botResponse = data;
+                } else if (data.choices && data.choices[0]) {
+                    botResponse = data.choices[0].message || data.choices[0].text || 'No response text found';
+                } else {
+                    botResponse = 'I received your message but couldn\'t generate a response. Response format: ' + JSON.stringify(data);
+                }
+                
+                addMessage(botResponse, 'bot');
+            } catch (error) {
+                console.error('❌ Error details:', error);
+                console.error('Error name:', error.name);
+                console.error('Error message:', error.message);
+                console.error('Error stack:', error.stack);
+                
+                removeLoadingMessage(loadingId);
+                
+                let errorMessage = '';
+                
+                if (error.message.includes('HTTP error! status: 500')) {
+                    errorMessage = '🤯 <strong>Whoa, pump the brakes!</strong><br>I got a bit too many requests at the moment. Give me a second and then ask again! 💪<br><br>Or try refreshing the page to reset our chat.';
+                } else if (error.message.includes('Failed to fetch')) {
+                    errorMessage = '📡 <strong>Lost the connection!</strong><br>I can\'t seem to reach Spike right now. Make sure:<br>• Your internet is connected 🌐<br>• The webhook is set up correctly<br>• Spike\'s server is running 🏃<br><br>Try again in a moment!';
+                } else if (error.message.includes('HTTP error')) {
+                    errorMessage = `😅 <strong>Oops, something went wrong!</strong><br>${error.message}<br><br>Give me another shot! 🎯`;
+                } else {
+                    errorMessage = `🤔 <strong>Hmm, that\'s odd!</strong><br>Something unexpected happened: ${error.message}<br><br>Try asking again! 😊`;
+                }
+                
+                addMessage(errorMessage, 'bot');
+            } finally {
+                chatSend.disabled = false;
+                chatInput.focus();
+            }
+        }
+        
+        function formatText(text) {
+            if (!text) return '';
+            
+            // Escape HTML characters first to prevent XSS
+            text = text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            
+            // Convert markdown-style bold (**text**) to <strong>
+            text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            
+            // Convert markdown-style italics (*text*) to <em>
+            text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
+            
+            // Convert markdown-style italics (__text__) to <strong>
+            text = text.replace(/__(.+?)__/g, '<strong>$1</strong>');
+            
+            // Convert markdown-style code (`text`) to <code>
+            text = text.replace(/`(.+?)`/g, '<code style="background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: monospace;">$1</code>');
+            
+            // Handle line breaks - convert \n to <br>
+            text = text.replace(/\n/g, '<br>');
+            
+            // Handle lists - convert "- item" to bullet points
+            text = text.replace(/^- (.+)$/gm, '<li style="margin-left: 1.5rem;">$1</li>');
+            
+            // Wrap consecutive list items in <ul>
+            text = text.replace(/(<li[^>]*>.*?<\/li>)/s, '<ul style="margin: 0.5rem 0; padding-left: 1.5rem;">$1</ul>');
+            
+            // Handle numbered lists - convert "1. item" to ordered lists
+            text = text.replace(/^\d+\. (.+)$/gm, '<li style="margin-left: 1.5rem;">$1</li>');
+            
+            // Wrap consecutive list items in <ol>
+            text = text.replace(/(<li[^>]*>.*?<\/li>)/s, (match) => {
+                if (!match.includes('<ol') && !match.includes('<ul')) {
+                    return '<ol style="margin: 0.5rem 0; padding-left: 1.5rem;">' + match + '</ol>';
+                }
+                return match;
+            });
+            
+            // Handle headers (markdown style)
+            text = text.replace(/^### (.+)$/gm, '<h4 style="margin: 0.8rem 0 0.4rem 0; font-size: 1.1rem; font-weight: 600;">$1</h4>');
+            text = text.replace(/^## (.+)$/gm, '<h3 style="margin: 1rem 0 0.5rem 0; font-size: 1.2rem; font-weight: 600;">$1</h3>');
+            text = text.replace(/^# (.+)$/gm, '<h2 style="margin: 1.2rem 0 0.6rem 0; font-size: 1.4rem; font-weight: 700;">$1</h2>');
+            
+            // Clean up any remaining dashes or special markdown characters
+            text = text.replace(/--- /g, '');
+            text = text.replace(/---/g, '<hr style="margin: 1rem 0; border: none; border-top: 1px solid #ddd;">');
+            
+            return text;
+        }
+        
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'chat-message-content';
+            
+            if (sender === 'bot') {
+                const formattedText = formatText(text);
+                contentDiv.innerHTML = `<strong>Spike:</strong> ${formattedText}`;
+            } else {
+                contentDiv.textContent = text;
+            }
+            
+            messageDiv.appendChild(contentDiv);
+            chatMessages.appendChild(messageDiv);
+            
+            // Only auto-scroll after page has finished loading
+            if (isPageLoaded) {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+        
+        function addLoadingMessage() {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-message bot';
+            messageDiv.id = 'loading-' + Date.now();
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'chat-message-content chat-loading';
+            contentDiv.innerHTML = '<span></span><span></span><span></span>';
+            
+            messageDiv.appendChild(contentDiv);
+            chatMessages.appendChild(messageDiv);
+            
+            // Only auto-scroll after page has finished loading
+            if (isPageLoaded) {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            return messageDiv.id;
+        }
+        
+        function removeLoadingMessage(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.remove();
+            }
+        }
+        
+        // Event listeners
+        if (chatSend && chatInput) {
+            chatSend.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            // Note: Removed auto-focus to keep page at top on load
+        } else {
+            console.error('❌ Chat elements not found in DOM');
+        }
+    </script>
     <script src="js/app.js"></script>
 </body>
 </html>
